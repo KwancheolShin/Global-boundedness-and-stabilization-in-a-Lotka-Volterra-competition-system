@@ -1,95 +1,58 @@
-# Numerical code and data for a Lotka–Volterra competition system
+# Numerical experiments and figures
 
-Reproducibility materials for **Global boundedness and stabilization in a Lotka–Volterra competition system with density-suppressed motility, dynamical resource and nonlocal competition**, by K. Kavitha, Gurusamy Arumugam and Kwancheol Shin.
+**Global boundedness, finite-time blow-up and stabilization in a Lotka–Volterra system with density-suppressed motility and nonlocal interactions**
 
-This repository contains the numerical implementation, saved outputs and figure files associated with the manuscript revision of 19 October 2026. The manuscript is being prepared for submission; this repository does not assert journal acceptance or publication.
+K. Kavitha, R. Kumar Dubey, Gurusamy Arumugam and Kwancheol Shin
 
-## Contents
+[Download version 2.0.0 (ZIP)](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/archive/refs/tags/v2.0.0.zip) · [Saved data](data/) · [Figure PDFs](figures/) · [Simulation code](scripts/)
 
-- `code_revision2/`: complete numerical package, including the original experiment scripts and the additional revision experiments.
-- `code_revision2/results/`: saved JSON outputs used for the numerical claims and plots.
-- `code_revision2/README_revision2.txt`: experiment-by-experiment commands, mesh sizes, tolerances and interpretation limits.
-- `code_revision2/README_robustness.txt` and `code_revision2/README_ideal_free.txt`: design of the v1.1.0 and v1.2.0 additions.
-- `code_revision2/requirements.txt`: exact package versions used for the archived calculations.
-- `figures/`: figure files. The manuscript uses eight of them: `rev1_fig1` to `rev1_fig5`, `rev2_fig6`, `rev2_fig8` and `rev4_fig12`. The v1.1.0 figures `rev2_fig7`, `rev3_fig9`, `rev3_fig10` and `rev3_fig11` are kept for reference but are no longer in the manuscript.
-- `MANIFEST.sha256.json` and `verify_repository.py`: integrity and basic consistency checks.
-- `CITATION.cff`: software citation metadata.
+## Find a result
 
-## Environment and installation
+| Manuscript | Calculation | Saved output | Run from the repository root |
+| --- | --- | --- | --- |
+| A · [Figure 1(a)](figures/1_convergence.pdf) | Linear uptake on the interval | [Errors and fitted rate](data/A_interval.json) | `python scripts/sim.py` |
+| A · [Figure 1(b)](figures/1_convergence.pdf) | Linear uptake on the square | [Errors](data/A_square.json) | `python scripts/A_square.py` |
+| A · Mesh refinement | Grid differences at t = 0.1 | [1D and 2D comparisons](data/spatial_order.json) | `python scripts/A_mesh.py` |
+| A · [Figure 2](figures/2_hollingII.pdf) | Holling type II uptake | [Errors and profiles](data/A_hollingII.json) | `python scripts/A_hollingII.py` |
+| B · [Figure 3](figures/3_exclusion.pdf) | Exclusion at negative and zero invasion rates | [Errors and mass](data/B_exclusion.json) | `python scripts/B_exclusion.py` |
+| C · [Figure 4(a,b)](figures/4_critical.pdf) | Linear uptake on either side of the critical curve | [Trajectories and crossing times](data/C_linear.json) | `python scripts/C_linear.py` |
+| C · [Figure 4(c)](figures/4_critical.pdf) | Holling types II and III at the critical point | [Time series](data/series.csv), [fits](data/summary.json), [mesh and tolerance checks](data/checks.csv) | `python scripts/run_critical.py` |
+| C · Independent check | Type III solution with Radau and Jacobian checks | [Comparison](data/radau.json) | `python scripts/verify_critical.py` |
 
-The original archived calculations and the v1.2.0 additions used Windows and Python 3.14.6. The v1.1.0 self/cross-competition and robustness experiments used Windows and Python 3.12.14. All use NumPy 2.4.6, SciPy 1.18.0 and Matplotlib 3.11.0. Several original scripts use Windows path separators; use Windows for the full original command sequence. The additional experiments resolve their paths with `pathlib`.
+## Check the reported values
 
-From a fresh clone, create a virtual environment and install the recorded requirements:
+Extract the ZIP and run the following from its top-level folder. This step uses only the Python standard library (3.10 or later). It checks the stored results without running the solvers.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r code_revision2/requirements.txt
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
-$env:MKL_NUM_THREADS = '1'
-python verify_repository.py
+```sh
+python check_numbers.py
 ```
 
-Thread limits should be set **before** starting Python. Long integrations can be computationally expensive. Saved outputs allow the figures to be regenerated without repeating those integrations.
+The script fits the interval error envelope in A, checks grid differences, and fits the two exclusion slopes in B. In C it checks the crossing times, the consumer means at t = 100,000, the two type III slopes over the final decade and the 200/400-cell comparison.
 
-## Regenerate the manuscript figures
+## Regenerate Figures 1–4
 
-Run these commands from `code_revision2`:
+The calculations were tested on Windows with Python 3.14.6. The [requirements](requirements.txt) pin NumPy, SciPy and Matplotlib. In a fresh Python environment, run
 
-```powershell
-python figs2.py results ../figures pdf all
-python figs3.py results ../figures pdf
-python figs4.py results ../figures pdf
-python additional_experiments.py plots
-python nonlocal_robustness.py plots
-python ideal_free_threshold.py plot
+```sh
+python -m pip install -r requirements.txt
+python plot_figures.py
 ```
 
-These commands overwrite the corresponding generated figures. The `rev1_` to `rev4_` prefixes identify the development round, not the order of figures in the final manuscript.
+The four PDFs appear in `reproduced/`. The archived PDFs in `figures/` stay unchanged. Different font libraries and package versions can affect rendering.
 
-| Manuscript content | Computation | Saved output |
-| --- | --- | --- |
-| A: one-dimensional coexistence and mesh convergence | `sim.py A results/resA.json` | `resA.json` |
-| A: two-dimensional coexistence | `run2dA.py results` | `res2dA.json` |
-| A: early-time spatial convergence (1D and 2D) | `spatial_order_check.py` | `spatial_order.json` |
-| B: negative and zero invasion-rate exclusion | `expC.py results` | `resC.json` |
-| C: heterogeneous local/nonlocal competition | `sim.py B results/resB.json`, `checkB.py results` | `resB.json`, `checkB.json` |
-| C: one-dimensional mesh refinement | `expC_mesh_1d.py` | `expC_mesh_1d.json` |
-| C: two-dimensional long-time runs | `run2dB.py results`, `long2d.py results`, `drift2d.py results` | `bdf2d_*.json`, `long2d_*.json`, `drift2d.json` |
-| C: rare-species coexistence diagnostics | `check_long_1d.py`, then `refine_coexistence.py` | `long1d_diagnostics.json`, `coexistence_refinement.json` |
-| C: resident invasion continuation | `additional_experiments.py invasion` | `invasion_continuation.json` |
-| C: near-ideal-free invasion threshold | `ideal_free_threshold.py compute` | `ideal_free_threshold.json` |
-| C: separated self/cross competition, heterogeneity and motility | `nonlocal_robustness.py all` | `nonlocal_robustness.json`, `nonlocal_trajectories.json`, `nonlocal_checks.json` |
-| D: finite-threshold growth | `expE.py results` | `resE.json` |
-| E: Holling type II response | `additional_experiments.py holling` | `hollingII.json` |
+## Repeat the simulations
 
-Prefix each computation with `python`. Some checks depend on previously saved results; the supplied results satisfy these dependencies. See the detailed README before running the full sequence.
+Run the commands in the table. Each writes to `recomputed/`, leaving `data/` untouched. For comparable timings, set `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `OMP_NUM_THREADS` to 1 before starting Python. After all eight commands, use
 
-## Additional computations in v1.2.0
+```sh
+python check_numbers.py recomputed
+python plot_figures.py recomputed
+```
 
-See `code_revision2/README_ideal_free.txt`. For a uniform resource the resident density is `1/(2+s)`, and on the common-coefficient path `s=q` every invasion rate vanishes. If the resident with motility `exp(-kappa*w)` had constant fitness and constant `d(W)*R`, it would be an ideal free distribution; to first order in the resource amplitude `eta` both conditions hold when `kappa = 2+s`. `ideal_free_threshold.py` locates the value `kappa_*(eta,s)` at which the rare species' invasion rate changes sign. In all computed cases `kappa_* < 2+s` and `(2+s-kappa_*)/eta^2` lies between 0.079 and 0.100. The original parameters `eta=0.5`, `kappa=2`, `s=q=0` lie about 0.02 above the threshold, and the common-coefficient crossing near `c=0.021` is the value of `c` with `kappa_*(0.5,c)=2`. All 350 points of the v1.1.0 grid with `kappa>=1` and `eta>0` agree with `kappa_*`. In the manuscript these parameters are written `zeta` (for `eta`), `k` (for `kappa`), `sigma` (for `s`) and `tau` (for `q`).
+The solvers use cell-centered finite volumes, zero boundary fluxes and SciPy's variable-order BDF method. The homogeneous comparison in Figure 4(a) uses LSODA. The stored `T_blowup` field gives the first time either computed maximum reaches 10⁶. Corollary 2.4(ii) supplies the mathematical blow-up result. Small negative values near zero reflect solver tolerances.
 
-`spatial_order_check.py` repeats the mesh-convergence test of Experiment A at `t=0.1`, before the non-uniform modes decay, and `expC_mesh_1d.py` refines the one-dimensional runs of Experiment C from N=100 to N=200.
+Figure 4(c) plots half the sum of the two spatial means on 200 cells. The type III fits use 10⁴ ≤ t ≤ 10⁵. The spatial checks average pairs of fine cells before comparing all three fields. The independent Radau check integrates the 50-cell type III system to t = 10⁵.
 
-## Additional experiments in v1.1.0
+## Citation
 
-See `code_revision2/README_robustness.txt` for the complete design. These experiments separate self-competition from cross-competition, compute both invasion directions, and cover 504 resource/motility/self-competition combinations per mesh on N=100 and 200, with selected N=400 refinements. Sixty-eight integrations test convergence, initial composition, mesh size and time tolerances.
-
-For a fixed resident branch, cross-competition produces the exact shift `lambda(s,q) = lambda(s,0) - q * resident_mass(s)`. Selected self-only runs approach coexistence; cross-only runs select different stable semidiscrete resident states from different initial compositions. The dependence of the common-coefficient outcome on the motility sensitivity is explained by the v1.2.0 threshold computation above.
-
-`python nonlocal_robustness.py checks` reruns independent algebraic checks and compares the archived results across meshes and tolerances. It does not repeat every integration. `python nonlocal_robustness.py all` recomputes these experiments and their figures.
-
-## Numerical interpretation
-
-The two-dimensional solver named `sim2d_bdf2.py` uses SciPy's variable-order BDF method; its filename does not mean fixed BDF2. The legacy `T_blowup` field records first hitting of a numerical cap of 1e6, not a proved PDE blow-up time. BDF does not preserve positivity, and very small masses must be interpreted using the resolution limits stated in the manuscript.
-
-The heterogeneous coexistence states and invasion thresholds are numerical findings for the stated parameter sets. The ideal-free condition is a first-order statement in the resource amplitude. A repository integrity check does not validate the analytical proofs.
-
-## Citation and contact
-
-Cite the repository using `CITATION.cff`, and include the release tag `v1.2.0` or an exact commit identifier for reproducibility. No archival DOI has been assigned. The GitHub source snapshot is the versioned record provided here.
-
-Corresponding author: Kwancheol Shin, Korea University Sejong Campus, kcshin3623@korea.ac.kr.
-
-Claude/Claude Code (Anthropic) and Codex (OpenAI) assisted with code development, checks and documentation. Scientific responsibility remains with the authors, as described in the manuscript.
+Use [CITATION.cff](CITATION.cff) for software credits and cite [version 2.0.0](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/tree/v2.0.0). The manuscript authors are listed above. Claude (Anthropic) and Codex (OpenAI) assisted with computational code, checks and documentation. The authors take responsibility for the results.
