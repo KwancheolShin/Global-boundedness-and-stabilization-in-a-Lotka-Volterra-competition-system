@@ -4,7 +4,7 @@
 
 K. Kavitha, R. Kumar Dubey, Gurusamy Arumugam and Kwancheol Shin
 
-[Download version 2.0.0 (ZIP)](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/archive/refs/tags/v2.0.0.zip) · [Saved data](data/) · [Figure PDFs](figures/) · [Simulation code](scripts/)
+[Download version 2.0.1 (ZIP)](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/archive/refs/tags/v2.0.1.zip) · [Saved data](data/) · [Figure PDFs](figures/) · [Simulation code](scripts/)
 
 ## Find a result
 
@@ -55,4 +55,6 @@ Figure 4(c) plots half the sum of the two spatial means on 200 cells. The type I
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) for software credits and cite [version 2.0.0](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/tree/v2.0.0). The manuscript authors are listed above. Claude (Anthropic) and Codex (OpenAI) assisted with computational code, checks and documentation. The authors take responsibility for the results.
+Use [CITATION.cff](CITATION.cff) for software credits and cite [version 2.0.1](https://github.com/KwancheolShin/Global-boundedness-and-stabilization-in-a-Lotka-Volterra-competition-system/tree/v2.0.1). The manuscript authors are listed above.
+
+The authors used Claude (Anthropic), including Claude Fable 5.2, and GPT-6.3 Astra (OpenAI, Ultra reasoning) to help develop and check the simulation and plotting code and prepare the documentation. The authors take responsibility for the results.
