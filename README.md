@@ -92,4 +92,4 @@ Cite the repository using `CITATION.cff`, and include the release tag `v1.2.0` o
 
 Corresponding author: Kwancheol Shin, Korea University Sejong Campus, kcshin3623@korea.ac.kr.
 
-Claude/Claude Code (Anthropic) and Codex (OpenAI) assisted with code development, checks and documentation. Scientific responsibility remains with the authors, as described in the manuscript.
+Claude/Claude Code (Anthropic) and GPT models (OpenAI) assisted with code development, checks and documentation. Scientific responsibility remains with the authors, as described in the manuscript.
